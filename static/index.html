@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechKraft | Recruitment Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="overlay">
+        <div class="auth-card">
+            <div class="logo">
+                <i data-lucide="zap"></i>
+                <span>TechKraft</span>
+            </div>
+            <h2>Welcome Back</h2>
+            <p>Please log in to manage assessments</p>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="loginEmail" required placeholder="admin@techkraft.com">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="loginPassword" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn-primary">Sign In</button>
+            </form>
+            <p class="auth-footer">Don't have an account? <a href="#" id="showRegister">Register as Reviewer</a></p>
+        </div>
+    </div>
+
+    <!-- Register Screen -->
+    <div id="registerScreen" class="overlay" style="display: none;">
+        <div class="auth-card">
+            <div class="logo">
+                <i data-lucide="zap"></i>
+                <span>TechKraft</span>
+            </div>
+            <h2>Create Account</h2>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="regEmail" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="regPassword" required>
+                </div>
+                <button type="submit" class="btn-primary">Register</button>
+            </form>
+            <p class="auth-footer">Already have an account? <a href="#" id="showLogin">Sign In</a></p>
+        </div>
+    </div>
+
+    <!-- App Main UI -->
+    <div id="appContainer" class="app-container" style="display: none;">
+        <aside class="sidebar">
+            <div class="logo">
+                <i data-lucide="zap"></i>
+                <span>TechKraft</span>
+            </div>
+            <nav>
+                <a href="#" class="active"><i data-lucide="users"></i> Candidates</a>
+                <a href="#"><i data-lucide="bar-chart-2"></i> Analytics</a>
+                <a href="#" id="logoutBtn"><i data-lucide="log-out"></i> Logout</a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header>
+                <div class="search-bar">
+                    <i data-lucide="search"></i>
+                    <input type="text" id="candidateSearch" placeholder="Search candidates...">
+                </div>
+                <div class="user-profile">
+                    <button id="seedBtn" class="btn-secondary">Seed System</button>
+                    <div id="userRoleBadge" class="role-badge">Admin</div>
+                    <div class="avatar" id="userInitial">AD</div>
+                </div>
+            </header>
+
+            <section class="dashboard-header">
+                <h1>Assessments</h1>
+                <div class="filters">
+                    <select id="statusFilter">
+                        <option value="">All Status</option>
+                        <option value="new">New</option>
+                        <option value="reviewed">Reviewed</option>
+                        <option value="hired">Hired</option>
+                        <option value="rejected">Rejected</option>
+                    </select>
+                </div>
+            </section>
+
+            <div class="candidate-grid" id="candidateGrid"></div>
+        </main>
+    </div>
+
+    <!-- Modal for Assessment -->
+    <div id="assessmentModal" class="modal">
+        <div class="modal-content">
+            <header>
+                <h2 id="modalCandidateName">Candidate Name</h2>
+                <button class="close-modal">&times;</button>
+            </header>
+            <div class="modal-body">
+                <div class="candidate-info-panel">
+                    <div id="candidateDetails"></div>
+                    <div id="adminNotesSection" class="admin-only-box" style="display: none;">
+                        <h3><i data-lucide="shield"></i> Internal Admin Notes</h3>
+                        <p id="adminNotesContent"></p>
+                    </div>
+                    <div class="ai-summary-box">
+                        <h3><i data-lucide="sparkles"></i> AI Analysis</h3>
+                        <div id="aiSummaryContent" class="summary-text">Waiting for scores...</div>
+                        <button id="regenerateSummary" class="btn-mini"><i data-lucide="refresh-cw"></i> Generate Insight</button>
+                    </div>
+                </div>
+                <div class="scoring-panel">
+                    <h3>Evaluate</h3>
+                    <form id="scoreForm">
+                        <div class="form-group">
+                            <label>Category</label>
+                            <input type="text" id="scoreCategory" placeholder="e.g. Technical Skills" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Score (1-5)</label>
+                            <div class="star-rating">
+                                <input type="radio" name="rating" value="5" id="5"><label for="5">☆</label>
+                                <input type="radio" name="rating" value="4" id="4"><label for="4">☆</label>
+                                <input type="radio" name="rating" value="3" id="3"><label for="3">☆</label>
+                                <input type="radio" name="rating" value="2" id="2"><label for="2">☆</label>
+                                <input type="radio" name="rating" value="1" id="1"><label for="1">☆</label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Internal Note</label>
+                            <textarea id="scoreNote" rows="3"></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary">Submit Score</button>
+                    </form>
+                    <div class="past-scores">
+                        <h4>Evaluations</h4>
+                        <ul id="scoresList"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="scripts.js"></script>
+    <script>lucide.createIcons();</script>
+</body>
+</html>
